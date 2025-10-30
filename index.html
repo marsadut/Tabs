@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Tabs</title>
+    
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .tabs-container {
+            width: 600px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden; /* Keeps the border-radius neat */
+        }
+
+        /* The navigation bar holding the tab buttons */
+        .tab-nav {
+            display: flex;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .tab-link {
+            /* Makes each tab button fill equal space */
+            flex-grow: 1; 
+            
+            padding: 15px 20px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #555;
+            
+            /* A simple border for the active state */
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-link:hover {
+            background-color: #f0f0f0;
+        }
+
+        /* This is the style for the ACTIVE tab button */
+        .tab-link.active {
+            font-weight: bold;
+            color: #007bff;
+            border-bottom-color: #007bff;
+        }
+
+        /* The container for all content panels */
+        .tab-content-area {
+            padding: 25px;
+        }
+
+        /* By default, all content panels are HIDDEN */
+        .tab-content {
+            display: none;
+        }
+
+        /* This is the style for the ACTIVE content panel */
+        .tab-content.active {
+            display: block; /* This makes it visible */
+        }
+
+        .tab-content h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="tabs-container">
+        
+        <div class="tab-nav">
+            <button class="tab-link active" data-tab="tab1">Tab 1</button>
+            <button class="tab-link" data-tab="tab2">Tab 2</button>
+            <button class="tab-link" data-tab="tab3">Tab 3</button>
+            <button class="tab-link" data-tab="tab4">Tab 4</button>
+        </div>
+
+        <div class="tab-content-area">
+            <div id="tab1" class="tab-content active">
+                <h2>Content for Tab 1</h2>
+                <p>This is the content for the first tab. It is shown by default.</p>
+            </div>
+            
+            <div id="tab2" class="tab-content">
+                <h2>Content for Tab 2</h2>
+                <p>You clicked on the second tab. Now this content is visible!</p>
+            </div>
+
+            <div id="tab3" class="tab-content">
+                <h2>Content for Tab 3</h2>
+                <p>Here is the content for the third tab.</p>
+                <ul>
+                    <li>Item A</li>
+                    <li>Item B</li>
+                </ul>
+            </div>
+
+            <div id="tab4" class="tab-content">
+                <h2>Content for Tab 4</h2>
+                <p>And finally, the content for the fourth tab.</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Wait for the document to be fully loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // Get all tab link buttons
+            const tabLinks = document.querySelectorAll('.tab-link');
+            
+            // Get all content panels
+            const tabContents = document.querySelectorAll('.tab-content');
+
+            // Add a click event listener to each tab link
+            tabLinks.forEach(function(link) {
+                link.addEventListener('click', function() {
+                    
+                    // Get the 'data-tab' value from the clicked button
+                    const targetId = link.getAttribute('data-tab');
+                    
+                    // --- 1. Deactivate all tabs and hide all content ---
+                    
+                    // Remove 'active' class from all tab links
+                    tabLinks.forEach(function(innerLink) {
+                        innerLink.classList.remove('active');
+                    });
+                    
+                    // Remove 'active' class from all content panels
+                    tabContents.forEach(function(content) {
+                        content.classList.remove('active');
+                    });
+
+                    // --- 2. Activate the clicked tab and show its content ---
+                    
+                    // Add 'active' class to the tab button that was clicked
+                    link.classList.add('active');
+                    
+                    // Find the content panel with the matching ID and add 'active'
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
